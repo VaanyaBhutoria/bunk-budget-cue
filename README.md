@@ -1,5 +1,5 @@
 # Bunk Budget for CUE
-
+![Bunk Budget panel](docs/screenshot.png)
 A Chrome extension that adds a panel to the CHRIST University CUE attendance page. For every subject, it shows how many hours you can still skip, or must attend in a row, to stay at **85%** or **75%**.
 
 > Unofficial student project. Not affiliated with or endorsed by CHRIST (Deemed to be University).
