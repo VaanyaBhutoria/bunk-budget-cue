@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: monospace; padding: 20px">
+  <h2>Bunk Budget tests</h2>
+  <pre id="out"></pre>
+
+  <script src="math.js"></script>
+  <script>
+    // [attended, held, target, expected safe, expected count]
+    const cases = [
+      [15, 20, 75, true, 0],
+      [15, 20, 85, false, 14],
+      [17, 21, 75, true, 1],
+      [17, 21, 85, false, 6],
+      [32, 34, 75, true, 8],
+      [32, 34, 85, true, 3],
+      [7, 8, 75, true, 1],
+      [7, 8, 85, true, 0],
+      [8, 8, 75, true, 2],
+      [8, 8, 85, true, 1],
+      [0, 0, 75, true, 0],
+    ];
+
+    let out = "", fails = 0;
+    for (const [a, h, t, safe, count] of cases) {
+      const r = plan(a, h, t);
+      const ok = r.safe === safe && r.count === count;
+      if (!ok) fails++;
+      out += (ok ? "PASS" : "FAIL") + `  ${a}/${h} at ${t}%  expected ${safe}/${count}  got ${r.safe}/${r.count}\n`;
+    }
+        const riskCases = [
+      [14, 20, "danger"],   // 70%
+      [15, 20, "warn"],     // exactly 75%
+      [17, 21, "warn"],     // 80.95%
+      [32, 34, "safe"],     // 94%, 3 spare
+      [7, 8, "tight"],      // 87.5%, 0 spare
+      [8, 8, "tight"],      // 100%, 1 spare
+      [0, 0, "safe"],       // nothing held yet
+    ];
+    for (const [a, h, expected] of riskCases) {
+      const got = riskLevel(a, h);
+      const ok = got === expected;
+      if (!ok) fails++;
+      out += (ok ? "PASS" : "FAIL") + `  risk ${a}/${h}  expected ${expected}  got ${got}\n`;
+    }
+    out += fails === 0 ? "\nAll tests passed" : `\n${fails} failed`;
+    document.getElementById("out").textContent = out;
+  </script>
+</body>
+</html>

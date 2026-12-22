@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Bunk Budget for CUE",
+  "version": "0.1.0",
+  "description": "Shows how many classes you can skip and still keep 75% or 85% attendance.",
+   "content_scripts": [
+    {
+      "matches": ["https://cue.christuniversity.in/*"],
+      "js": ["math.js", "content.js"]
+    }
+  ]
+}
